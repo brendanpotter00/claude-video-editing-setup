@@ -1,0 +1,36 @@
+# installed or downloaded by setup.sh
+node_modules/
+.venv/
+.venv-hear/
+models/
+__pycache__/
+*.pyc
+
+# yours: films, recordings, pictures of others, your own preferences
+projects/*
+!projects/.gitkeep
+preferences.local.md
+.env*
+.DS_Store
+
+# made by renders
+renders/
+.work/
+.bundle/
+out/
+*.mp4
+*.mov
+*.webm
+*.m4a
+*.mp3
+*.wav
+*.jpg
+*.jpeg
+*.png
+
+# the few media files that belong to the repo (their licences: THIRD-PARTY.md)
+!tools/voice/narrators/deep-british/voice.wav
+!.claude/skills/tiktok-safe-area/area.png
+!.claude/skills/video-edit/assets/**
+!.claude/skills/animated-video/**/*.jpg
+!.claude/skills/animated-video/**/*.png
