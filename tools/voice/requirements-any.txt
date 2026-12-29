@@ -1,0 +1,4 @@
+# Measuring sound and pictures. Every computer gets these.
+numpy==2.5.5
+scipy==1.18.1
+soundfile==0.14.0

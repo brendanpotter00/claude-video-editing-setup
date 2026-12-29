@@ -1,0 +1,7 @@
+A deep British man who does not exist. The speech model VoxCPM2 (OpenBMB, Apache-2.0) invented him from
+written descriptions, in two steps: first a British man in his thirties, a calm, curious documentary narrator,
+then from that voice a "very deep, low, resonant bass voice, calm and curious". About 88 Hz.
+No recording of a real person was used at any point.
+
+This is generated speech. Label videos that use it as made with AI, and never use it to pose as a real
+person or to deceive anyone: the model's own terms forbid that.
