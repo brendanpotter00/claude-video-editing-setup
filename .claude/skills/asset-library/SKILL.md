@@ -20,7 +20,7 @@ Two words carry the records:
 
 ## Set up
 
-Read `~/.asset-library/profile.md` if it exists: it names the root, any local adapter to call instead of `LIB`, and the user's reuse rules. Run `LIB check`. With no library, ask once where it should live (a folder beside the user's video projects is a good default), run `LIB init ROOT`, and offer to write ``Root: `ROOT` `` into the profile.
+Read `preferences.md` in the repo root first, then `~/.asset-library/profile.md` if it exists: that one names the root, any local adapter to call instead of `LIB`, and the user's reuse rules. Run `LIB check`. With no library, ask once where it should live (a folder beside the user's video projects is a good default), run `LIB init ROOT`, and offer to write ``Root: `ROOT` `` into the profile.
 
 ## 1. Search before sourcing or building
 

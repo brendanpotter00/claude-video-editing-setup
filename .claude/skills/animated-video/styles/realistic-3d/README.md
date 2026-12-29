@@ -5,7 +5,7 @@ camera that moves through it believably. It reads as real when its scale, materi
 and motion obey physics; adjectives in a prompt or more objects in a frame don't get there.
 
 The three.js route has a tested starting kit, `templates/parts/src/kit/realism/`, with a runnable
-example shot in `examples/realistic-3d/` at the repo root. The kit is a detailed procedural
+example shot in `examples/realistic-3d/` in this skill's folder. The kit is a detailed procedural
 starting point, not photographic quality: its example still reads as CGI (see "What the kit does
 not do"). Its numbers come from one outdoor shot; measure every setting on the shot you build.
 

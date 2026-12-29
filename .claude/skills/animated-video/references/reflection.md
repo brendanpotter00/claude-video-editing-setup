@@ -23,5 +23,5 @@ user's profile counts.
      → `compositing.md`
    - motion checks, judges, mute test, restart → `review.md`
    - reusable, style-neutral code → `../templates/`
-   - the user's taste, project evidence and machine paths → `~/.animated-video/profile.md`, never
+   - the user's taste, project evidence and machine paths → `preferences.md` in the repo root, never
      the skill

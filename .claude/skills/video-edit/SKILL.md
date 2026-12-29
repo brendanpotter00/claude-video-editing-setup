@@ -21,7 +21,7 @@ On a new machine, run `python3 SKILL_DIR/scripts/preflight.py --project PROJECT_
 Install a missing tool only after the user agrees, saying what it is for. Report
 missing browser or account access rather than claiming checks that did not run.
 
-Read `~/.video-edit/profile.md` if it exists (creative defaults, locations, asset
+Read `preferences.md` in the repo root first (creative defaults, locations, asset
 libraries). Open the first reply with one line naming the stored defaults you are
 applying (takes, audio source, speed, sound) so the user can correct one instead of
 retyping them all. When the user marks an instruction as a habit ("always", "as
@@ -123,9 +123,8 @@ What to source, and how much, comes from the style pack and the brief.
 ## Assemble, finish and revise
 
 Build a native Resolve timeline with separate camera, visual, caption and
-mastered-audio tracks when the brief or profile wants an editable project and Resolve
-is operable here ([setup](references/resolve.md#set-up)). Otherwise render with
-FFmpeg and say there is no editable project. A flattened movie imported into Resolve
+mastered-audio tracks only when the user asks for Resolve by name ([setup](references/resolve.md#set-up)). Otherwise render with
+FFmpeg and Remotion. A flattened movie imported into Resolve
 is not a native composition.
 
 - Color: keep the camera's look. Diagnose rotation and HDR before adjusting, and use
@@ -190,4 +189,4 @@ catalog status separately; a blocked catalog step does not hold back the file.
 
 On a requested reflection, follow the [reflection protocol](references/reflection.md).
 A lesson belongs in this file only if it is right for every edit; craft for one style
-goes to its pack, and personal taste to `~/.video-edit/profile.md`.
+goes to its pack, and personal taste to `preferences.md` in the repo root.

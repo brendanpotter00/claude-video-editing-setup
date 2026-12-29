@@ -12,8 +12,7 @@ description: >-
 
 Turn a brief into a finished animated video in which every image is made in code: drawn
 procedurally, or built from approved sourced assets rendered deterministically. Footage from
-image or video generators is a separate route (step 2). Read `~/.animated-video/profile.md` first
-if it exists: the user's stated preferences come before the defaults here.
+image or video generators is a separate route (step 2). Read `preferences.md` in the repo root first: the user's stated preferences come before the defaults here.
 
 ## What makes the film
 
@@ -83,7 +82,8 @@ Get the user's approval of the concept and its pictures before building, short p
   read the chosen style's pack when it has one.
 - Ask about the route and its cost: made in code is free per shot and consistent; AI video costs
   per clip and drifts.
-- Look up photos of the real objects, places and interfaces the film shows. If a real person
+- Look up photos of the real objects, places and interfaces the film shows (a photo that will be
+  shown needs a licence that allows it: note its title, maker, licence and page). If a real person
   appears, ask where their footage lives and pull frames from it.
 
 ## 3. Build the audio spine
@@ -91,7 +91,8 @@ Get the user's approval of the concept and its pictures before building, short p
 Every beat times off the narration (without one, off the music bed, chosen first). Prefer the
 user's recording; before it exists, build on
 [stand-in word timings](references/remotion-pipeline.md#before-the-vo-exists), labelled.
-`templates/remotion-film/align.py` gives word timestamps and a loudness envelope; derive every
+`tools/film/voice.py` records the narrator, `tools/voice/recording.py` takes in the user's own
+recording; both write word timestamps. Derive every
 cue from words with `cue("phrase")`, so a new VO re-times the film. Captions are hand-written
 sense units checked against the transcript. Music and effects ship with the first cut: the
 user's files, the asset library or samples on disk before synthesis
@@ -99,7 +100,7 @@ user's files, the asset library or samples on disk before synthesis
 
 ## 4. Skeleton and board
 
-Copy `templates/remotion-film/`, wire acts, captions and audio, and render stills across the
+Copy `tools/film/template/` (how: `tools/film/README.md`), wire acts, captions and audio, and render stills across the
 timeline ([pipeline](references/remotion-pipeline.md)). Unverified facts stay out of the film.
 
 Show the user a **key-frame board** before the full animation: a still per beat in the chosen

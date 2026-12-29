@@ -17,6 +17,8 @@ research but doesn't decide the film, and a brief may call for a style that has 
 | Retro analog: VHS, CRT, early web, film | nostalgia, internet history | period type and UI, scanlines, chroma bleed, tape glitches on cuts | an overlay over modern design | — |
 | Others: isometric, pixel art, painterly, clay look | when the brief or a reference points there | | | — |
 
+More looks, with drawing code: `looks/README.md` in the repo root. Add your own there, not here.
+
 A style without a pack gets its bar from the references you look up.
 
 ## Choosing for the brief

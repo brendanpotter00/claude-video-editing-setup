@@ -12,6 +12,8 @@ any pack. Read only the packs this video uses.
 | [Screen demo](screen-demo/README.md) | The product or result is on a screen | A sketch from demo inserts in talking-head edits |
 | [Reel recreation](recreation/README.md) | Matching a posted reel's timing, text and camera | Two built |
 
+Looks for the pictures round a face: `looks/README.md` in the repo root. Add your own there, not here.
+
 Styles without a pack (voiceover explainer, commentary over a source, montage) are
 built from the same layers; voiceover and commentary borrow the talking-head pack's
 visuals and captions.

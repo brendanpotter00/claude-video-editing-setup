@@ -25,7 +25,7 @@ Proposing changes:
   [SKILL.md](../SKILL.md); craft for one style → its pack under
   [styles](../styles/README.md); commands and tool gotchas → [technical.md](technical.md)
   or [resolve.md](resolve.md); this user's taste and project evidence →
-  `~/.video-edit/profile.md` and the project. A lesson from one edit that would
+  `preferences.md` in the repo root and the project. A lesson from one edit that would
   constrain every future edit (a fixed look, a quota, a banned device) is taste or
   style craft, not a core rule.
 - Prefer stating what the model needs to know over dictating how it must work; keep

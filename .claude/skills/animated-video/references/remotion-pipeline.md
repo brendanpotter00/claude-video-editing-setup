@@ -2,7 +2,8 @@
 
 ## Template (`templates/remotion-film/`): style-neutral infrastructure
 
-Usage lines live in each script's header.
+In this repo copy `tools/film/template/` instead: built from this one, with our title, captions and
+checks. Usage lines live in each script's header.
 - `src/lib.ts`: `cue()`/`cueEnd()` (phrase to seconds; a phrase said twice needs `nth`), `f()`
   (seconds to frames), `prog()` (eased 0→1), `pop()` (spring), `voLevel(fr)` (VO loudness),
   `chunk()` (hand-authored caption lines checked against the transcript), and an `ACTS` table.
@@ -34,10 +35,10 @@ Usage lines live in each script's header.
   on-screen number that depends on runtime (a video length, an elapsed-time chip) from one
   delivery-speed constant: the platform shows the sped-up length.
 
-## Platform facts (Instagram Reels 9:16, as of 2026-09; recheck)
+## Platform facts (TikTok, Reels and Shorts, 9:16)
 
-- The top ~220 px and bottom ~420 px are covered by UI, and so is a right rail (x > 930 at
-  y > 1100). Keep faces, key props and on-screen text inside the rest.
+- The apps cover the edges: the `tiktok-safe-area` skill has the numbers. Keep key props and
+  on-screen text inside; the world itself runs to every edge. `tools/film/check.py` tests the words.
 - Frame 0 is the cover: legible at phone size and already moving.
 - Deliver around -14 LUFS integrated and under -1.5 dBTP.
 
@@ -91,8 +92,8 @@ Sound stays on the picture when both come from the same numbers.
 ## Gotchas
 
 - A killed `remotion still` or `render` can orphan its `chrome-headless-shell` (parent pid 1); in
-  one long multi-agent session they reached about 175 processes and 3 GB. Reap before each render:
-  `ps -A -o pid=,ppid=,command= | awk '$2==1 && /chrome-headless-shell/ {print $1}' | xargs kill`.
+  one long multi-agent session they reached about 175 processes and 3 GB. Stop only the
+  ones you started, by process id: another film may be rendering.
 - Never rewrite a file a running render reads (a matte, texture, image sequence or audio): build
   replacements in a staging folder, swap them in between renders, re-render only the chunks that
   use them.

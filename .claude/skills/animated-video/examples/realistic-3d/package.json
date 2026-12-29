@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "kit": "C=${CSTACK:-../..}/skills/animated-video/templates; rm -rf src/kit && mkdir -p src/kit && cp -R $C/parts/src/kit/realism src/kit/ && cp $C/remotion-film/src/kit/three-canvas.tsx $C/remotion-film/src/kit/finish.tsx src/kit/",
+    "kit": "C=${CSTACK:-../../../..}/skills/animated-video/templates; rm -rf src/kit && mkdir -p src/kit && cp -R $C/parts/src/kit/realism src/kit/ && cp $C/remotion-film/src/kit/three-canvas.tsx $C/remotion-film/src/kit/finish.tsx src/kit/",
     "typecheck": "tsc -p .",
     "selftest": "node selftest.ts",
     "still": "remotion still src/index.ts Shot out/hero.png --frame=40",
