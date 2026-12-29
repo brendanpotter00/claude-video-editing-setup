@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><body><script src="lib.js"></script><script src="parts.js"></script>
+<script>
+// Example line: "Every request waits for the same lock."
+// Idea: show the few lines of code where it happens, highlight the one that proves it, circle the word that hurts. Replace everything between the braces.
+// This code is made up, so the picture says EXAMPLE. With real code use source() instead.
+{
+seed(6);
+draw(`${R(0, 0, 1080, 1920, BG)}
+${example()}
+${part('claim', T('Every request', 78, 440, 72, WHITE, 800) + T('waits for one lock.', 78, 524, 72, WHITE, 800))}
+${part('code', code(['def handle(request):', '    lock.acquire()', '    save(request)', '    lock.release()'], 70, 590, 820, { first: 41, mark: 1, name: 'server.py' }))}
+${part('pen', arrow([[700, 1090], [735, 990], [690, 860], [640, 812]], 11))}
+${part('answer', T('one at a time', 250, 1130, 64, YELLOW, 800))}`, DEFS);
+}
+// More of the kit: marked() one highlighted phrase, card() app() a page, comment() a post, photo() print() cutout() pictures, circle() the red pen.
+</script></body>

@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><body><script src="lib.js"></script><script src="parts.js"></script>
+<script>
+// Example line: "Add more servers, and the queue only gets longer."
+// Relation: many against one. Five servers send into one database; what does not fit waits. Replace everything between the braces.
+{
+const server = (x, y) => L(`M${x - 48} ${y - 40}h96v80h-96Z`, BLUE, 5) + L(`M${x - 28} ${y - 14}h56M${x - 28} ${y + 14}h56`, BLUE, 3, 'opacity=".7"');
+const xs = [150, 298, 446, 594, 742], y0 = 430, db = [446, 1010];
+const wait = i => [446, 960 - 62 - i * 58];
+draw(`${ground()}
+${part('question', T('one door', 672, 1030, 50, WHITE))}
+${part('servers', glow(xs.map(x => server(x, y0)).join('')))}
+${part('lines', glow(xs.map(x => L(`M${x} ${y0 + 46}C${x} ${y0 + 130} 446 ${y0 + 90} 446 ${y0 + 176}`, BLUE, 3, 'opacity=".75"')).join('')))}
+${part('queue', glow([0, 1, 2, 3, 4].map(i => O(...wait(i), 20, RED, 5, i ? 'none' : RED)).join('')))}
+${part('database', glow(L(`M326 ${db[1]}V${db[1] + 170}C326 ${db[1] + 226} 566 ${db[1] + 226} 566 ${db[1] + 170}V${db[1]}`, WHITE, 6) + L(`M326 ${db[1]}C326 ${db[1] - 56} 566 ${db[1] - 56} 566 ${db[1]}C566 ${db[1] + 56} 326 ${db[1] + 56} 326 ${db[1]}`, WHITE, 6)))}
+${part('label', T('the queue', 640, 790, 58, RED, { italic: true }))}`, DEFS);
+}
+</script></body>
