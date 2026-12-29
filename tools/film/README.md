@@ -17,7 +17,7 @@ From `script.md` to a finished film. Run everything from the repo root, after `.
 | 5 | `P/film/draft.sh` | half size, whole film, sound, final speed: `renders/draft-N.mp4` | 3 min |
 | | `tools/film/mute.sh VIDEO` | for a viewer who must judge the pictures: no sound, a bar over the captions | 10 s |
 | | `P/film/tools/areas.sh VIDEO OUT` | one frame a second with the covered areas in red: `OUT-1.png` .. | 5 s |
-| 6 | `P/film/render.sh NAME` | full size: `renders/NAME.mp4` | flat 5 min, 3D 8 to 30 min |
+| 6 | `P/film/render.sh NAME` | full size: `renders/NAME.mp4` | flat 3 min, 3D 8 to 30 min |
 | | `FRAMES=300-389 .. x`, `SOUND=1 .. NAME` | only a stretch, silent; only the sound again | 30 s; 10 s |
 | 7 | `P/film/phone.sh P/renders/NAME.mp4` | a copy under 28 MB, for sending | 1.5 min |
 | 8 | `PY tools/film/check.py VIDEO` | every check below, exit code 1 on a FAIL | 45 s |
@@ -59,7 +59,7 @@ All times are seconds of the voice as recorded. `src/kit/` keeps words inside th
 
 **Framing a flat film.** In `src/shots.ts`, `p` is a point of the world, `px`, `py` where it stands on screen, `w` how many world units the whole width shows. The free area is 710 of 1080 pixels wide, so take `w` at least 1.5 times as wide as your drawing, with the middle of the drawing on `px: 425`, and `py` about 930 to 1060. The title is up for the first 4 seconds: nothing above y 600 until then, in the second shot too. Let `w` shrink by 4 percent or more during a shot: a drawing that stands quite still counts as frozen, and looks it. Something should move in the first second.
 
-**A picture made elsewhere** (a still from `looks/`, a screenshot of code): put it in `film/public/looks/`, and show it in `src/Film.tsx` before `<Labels>`: `{fr >= T.l2 && fr < T.l3 && <Img src={staticFile('looks/shot-1.jpg')} />}`, both from `remotion`.
+**A picture made elsewhere** (a still from `looks/`, a screenshot of code): copy it to `film/public/looks/`, and show it in `src/Film.tsx` before `<Labels>`: `{fr >= T.l2 && fr < T.l3 && <Img src={staticFile('looks/shot-1.jpg')} />}`, both from `remotion`.
 
 ## Captions only
 
@@ -71,7 +71,7 @@ Leave `voice/` empty. The word times are guessed from the script, and the film h
 | --- | --- |
 | size, frame rate, codecs, colour, frame count | not 1080x1920 (draft 540x960), 30 a second, h264 and aac 48 kHz, bt709 in all tags; picture and sound differ in length |
 | loudness | not within 1 of -14 LUFS, or a peak over -1 dB |
-| black, frozen, flashes, scrambled, loop | a dark frame; the same frame 6 times; bright and back within 6 frames; a frame that does not belong or repeats in tiles; the end does not lead to the start |
+| black, frozen, flashes, scrambled, loop | a dark frame; the same frame 6 times; bright and back within 6 frames; a frame that does not belong or repeats in tiles (large plain areas can set this off too: look at the frame); the end does not lead to the start |
 | title (3) | not readable on frame 1; not up for 3.3 s or not gone by 5.2 s; outside x 70 to 890, y 290 to 600 |
 | captions (3) | missing while words are said; outside x 70 to 780, y 1182 to 1250; moving, growing or beside their place |
 | labels (2) | words of the script outside the area (letters of the picture are listed, not judged); a label of the table never read |

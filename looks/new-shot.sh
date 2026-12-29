@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Start a picture in one of the looks:   looks/new-shot.sh LOOK FOLDER
-#   looks/new-shot.sh glowing-diagrams projects/explainer-01-queue/pictures/shot-1
+#   looks/new-shot.sh glowing-diagrams projects/queue/pictures/shot-1
 # Copies the look's template (it runs as it is) and the shared helpers into FOLDER, which must not exist yet.
 set -euo pipefail
 L="$(cd "$(dirname "$0")" && pwd)"

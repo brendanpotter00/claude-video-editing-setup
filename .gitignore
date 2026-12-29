@@ -1,7 +1,7 @@
 # installed or downloaded by setup.sh
 node_modules/
-.venv/
-.venv-hear/
+.venv
+.venv-hear
 models/
 scripts/.lanes/
 __pycache__/
