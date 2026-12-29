@@ -5,7 +5,7 @@
 
 Writes PROJECT/voice/vo.wav and PROJECT/voice/words.json [{w, s, e, l}], the same two files the narrator writes, so the film goes on from there.
 Read script.md aloud in one go, retakes cut out. Where what you said differs from script.md it is printed: change the script, or record again."""
-import argparse, difflib, json, re, subprocess, sys, tempfile
+import argparse, difflib, json, subprocess, sys, tempfile
 from pathlib import Path
 import numpy as np
 import soundfile as sf
@@ -13,8 +13,14 @@ import sound as S
 from hearing import hear
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "film"))
-flat = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
+sys.path += [str(HERE.parent / "film"), str(HERE.parents[1] / "scripts")]
+from filmscript import Script, plain
+from lane import turn
+
+
+def flat(w):
+    """A word as bare letters, numbers in words"""
+    return "".join(plain(w))
 
 
 def load(path):
@@ -29,8 +35,8 @@ def load(path):
 
 
 def align(written, heard):
-    """[(word, line)] and the heard words with their times -> [{w, s, e, l}], share of the letters found, what differs"""
-    a, b, tb = "".join(flat(w) for w, _ in written), "".join(flat(h["w"]) for h in heard), []
+    """[(word, how it is said, line)] and the heard words with their times -> [{w, s, e, l}], share of the letters found, what differs"""
+    a, b, tb = "".join(flat(q) for _, q, _ in written), "".join(flat(h["w"]) for h in heard), []
     for h in heard:
         n = len(flat(h["w"]))
         tb += [(h["s"] + (h["e"] - h["s"]) * k / n, h["s"] + (h["e"] - h["s"]) * (k + 1) / n) for k in range(n)]
@@ -43,12 +49,12 @@ def align(written, heard):
         return [], 0, []
     s, e = (np.interp(range(len(a)), known, [hit[k][i] for k in known]) for i in (0, 1))
     out, k = [], 0
-    for w, line in written:
-        n = max(1, len(flat(w)))
+    for w, q, line in written:
+        n = max(1, len(flat(q)))
         k0 = min(k, len(a) - 1)
         out.append(dict(w=w, s=float(s[k0]), e=float(e[min(k0 + n - 1, len(a) - 1)]), l=line))
-        k += len(flat(w))
-    p, q = [flat(w) for w, _ in written], [flat(h["w"]) for h in heard]
+        k += len(flat(q))
+    p, q = [t for _, x, _ in written for t in plain(x)], [t for h in heard for t in plain(h["w"])]
     diff = [(" ".join(p[i:j]) or "nothing", " ".join(q[m:n]) or "nothing") for o, i, j, m, n in difflib.SequenceMatcher(None, p, q, autojunk=False).get_opcodes() if o != "equal" and "".join(p[i:j]) != "".join(q[m:n])]
     return out, len(known) / len(a), diff
 
@@ -61,10 +67,10 @@ def main():
     script = o.project / "script.md"
     if not script.exists():
         sys.exit(f"{script} is not there")
-    from filmscript import Script  # tools/film
-    lines = Script(script).lines
+    film = Script(script)
+    lines = film.lines
     if not lines:
-        sys.exit(f"no spoken lines in {script}: a numbered list whose last line is the Follow line")
+        sys.exit(f"no spoken lines in {script}: a numbered list 1. 2. 3. whose last line says the same as 'Follow line:'")
     y = S.low_cut(load(o.recording))
     a, b, _ = S.talking(y)
     y = S.fade(y[max(0, int((a - 0.1) * S.SR)):int((b + 0.15) * S.SR)].copy())
@@ -74,8 +80,9 @@ def main():
     if (voice / "vo.wav").exists():
         sys.exit(f"{voice / 'vo.wav'} is already there. Move it away first, so a voice is never lost by accident.")
     sf.write(voice / "vo.wav", y, S.SR, subtype="PCM_24")
-    heard = [h for h in hear([voice / "vo.wav"])[str(voice / "vo.wav")] if flat(h["w"])]
-    words, share, diff = align([(w, x["n"]) for x in lines for w in x["text"].split()], heard)
+    with turn("voice"):
+        heard = [h for h in hear([voice / "vo.wav"])[str(voice / "vo.wav")] if flat(h["w"])]
+    words, share, diff = align([(w, film.spoken(w), x["n"]) for x in lines for w in x["text"].split()], heard)
     if share < 0.85:
         (voice / "vo.wav").unlink()
         sys.exit(f"only {share * 100:.0f} percent of script.md was heard in this recording, so nothing was written. Heard: {' '.join(h['w'] for h in heard)}")

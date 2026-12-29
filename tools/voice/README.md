@@ -17,7 +17,7 @@ $PY tools/voice/narrator.py say "The words to say." -o line.wav        # one lin
 $PY tools/voice/narrator.py say --lines lines.txt -o folder/           # many lines, with a report
 ```
 
-For a whole film the narrator is called by `tools/film/voice.py`. Either way the film gets the same two files: `voice/vo.wav` and `voice/words.json` (each word with its start, end and line).
+For a whole film the narrator is called by `tools/film/voice.py`. Several films at once wait for each other (`scripts/lane.py`). Either way the film gets the same two files: `voice/vo.wav` and `voice/words.json` (each word with its start, end and line).
 
 ## Whose voice
 

@@ -15,6 +15,8 @@ import argparse, json, sys, tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.append(str(HERE.parents[1] / "scripts"))
+from lane import turn
 VOICES = HERE / "narrators"
 DEFAULT = "deep-british"
 PITCH_DRIFT, TONE_DRIFT = 1.5, 3.0  # semitones, dB: past these a line no longer sounds like the sample
@@ -133,15 +135,17 @@ def main():
         for n in voices():
             print(f"{n}{' (default)' if n == DEFAULT else ''}")
     elif o.do == "invent":
-        invent(o.file, o.out, o.seeds)
+        with turn("voice"):
+            invent(o.file, o.out, o.seeds)
     elif o.do == "keep":
         keep(o.name, o.take, o.text, o.about)
     elif o.lines:
-        r = say_lines([x.strip() for x in o.lines.read_text().splitlines() if x.strip()], o.out, o.voice, o.tries, o.seed, o.pace)
+        with turn("voice"):
+            r = say_lines([x.strip() for x in o.lines.read_text().splitlines() if x.strip()], o.out, o.voice, o.tries, o.seed, o.pace)
         (o.out / "report.json").write_text(json.dumps(r, indent=1))
     elif o.text and o.out.suffix == ".wav":
         import soundfile as sf, sound as S
-        with tempfile.TemporaryDirectory() as d:
+        with turn("voice"), tempfile.TemporaryDirectory() as d:
             r = say_lines([" ".join(o.text.split())], Path(d), o.voice, o.tries, o.seed, o.pace)
             y = sf.read(Path(d) / "01.wav")[0]
         o.out.parent.mkdir(parents=True, exist_ok=True)

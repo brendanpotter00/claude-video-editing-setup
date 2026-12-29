@@ -2,14 +2,13 @@
 
 A folder for [Claude Code](https://claude.com/claude-code) that knows how to make short vertical explainer videos. You say what the video is about. Claude writes the script, checks its claims, draws every picture in code, adds a voice, captions and sound, and hands you an mp4.
 
-> **ROUND 2: the film kit is still missing.** Script, looks, voice and setup are here; the part that puts a film together ([tools/film/](tools/film/README.md)) is not yet.
-
 What comes out: 1080 x 1920, about a minute, for TikTok, Reels and Shorts. No stock footage, no video generator, nothing uploaded.
 
 ## Start
 
 ```bash
-git clone <this repo> && cd claude-video-editing-setup
+git clone https://github.com/brendanpotter00/claude-video-editing-setup.git
+cd claude-video-editing-setup
 ./setup.sh --check        # only looks: what is here, what is missing, how big it is
 ./setup.sh                # the film tools; asks before each download
 ```
@@ -19,6 +18,13 @@ git clone <this repo> && cd claude-video-editing-setup
    - "Make a video about why the sky is blue."
    - "Make a video about the project in ~/code/my-app. The question: why do requests wait in line?"
 3. Claude shows you the script and two looks, then a draft. The film ends up in `projects/<name>/renders/`.
+
+To see that everything works before you make your own:
+
+```bash
+scripts/new-project.sh try --flat          # an example film of 10 seconds, captions only
+projects/try/film/draft.sh                 # projects/try/renders/draft-1.mp4
+```
 
 ## What you need
 
@@ -41,6 +47,7 @@ To remove a part, delete its folder.
 - **The voice is optional.** Without it a film has captions only, or your own recording.
 - **Claude makes mistakes.** It checks its claims and its pictures, but watch the film before you post it.
 - **Rendering takes time:** minutes for a flat film, up to half an hour for 3D.
+- **The check that reads the words in the picture** needs a Mac with Xcode's command line tools (`xcode-select --install`). Elsewhere you look yourself.
 - English captions and speech recognition as it stands.
 
 ## What runs where
@@ -79,7 +86,7 @@ Optional: [reav](https://github.com/kunchenguid/reav) (MIT) is a separate Claude
 | `looks/` | how pictures can look, with drawing code |
 | `tools/film/` | from script to film |
 | `tools/voice/` | narrator, your own recording, speech recognition |
-| `projects/` | your films; git ignores them |
+| `projects/`, `finished-videos/` | your films; git ignores them |
 
 ## Credit and licence
 

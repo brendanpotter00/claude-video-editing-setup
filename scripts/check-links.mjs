@@ -7,10 +7,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const files = process.argv.length > 2 ? process.argv.slice(2).map(f => path.resolve(f))
   : execSync("git ls-files -co --exclude-standard -- '*.md' ':!patches'", { cwd: ROOT }).toString().trim().split('\n').map(f => path.join(ROOT, f)).filter(f => fs.existsSync(f));
 const slug = h => h.replace(/[`*]/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
-const INSIDE = new Set(['src/kit/', 'src/kit/three-canvas.tsx', 'audio/dsp.py', 'src/speed.json']); // stand inside a film's own folder
-const LATER = /^(node_modules|models|tools\/voice\/\.venv(-hear)?|projects)(\/|$)/; // made by setup.sh or by you
-const waiting = /^(tools\/film\/|scripts\/(new-project|finish|lane|_lib)\.sh)/; // ROUND 2: remove this line and its two uses
-let bad = 0, n = 0, later = 0;
+const INSIDE = new Set(['src/kit/', 'src/kit/three-canvas.tsx', 'audio/dsp.py']); // stand inside a film's own folder
+const LATER = /^(node_modules|models|tools\/voice\/\.venv(-hear)?|projects|finished-videos|scripts\/\.lanes)(\/|$)/; // made by setup.sh or by you
+let bad = 0, n = 0;
 for (const f of files) {
   const raw = fs.readFileSync(f, 'utf8'), text = raw.replace(/```[\s\S]*?```/g, m => m.replace(/[^\n]/g, ' ')), dir = path.dirname(f), rel = path.relative(ROOT, f);
   const skill = rel.startsWith('.claude/skills/') ? path.join(ROOT, rel.split('/').slice(0, 3).join('/')) : ROOT;
@@ -27,7 +26,7 @@ for (const f of files) {
     const top = p.split('/')[0], own = /\.\w{1,5}$|\/$/.test(p) && [dir, skill].some(d => fs.existsSync(path.join(d, top)));
     if (!own && !['.claude', 'docs', 'tools', 'scripts', 'looks', 'patches'].includes(top)) continue; n++;
     if ([ROOT, dir, skill].some(d => fs.existsSync(path.join(d, p)))) continue;
-    if (waiting.test(p)) later++; else say(m.index, `path ${p}`);
+    say(m.index, `path ${p}`);
   }
 }
-console.log(`${files.length} files, ${n} links and paths, ${bad} lead nowhere${later ? `, ${later} wait for ROUND 2` : ''}`); process.exit(bad ? 1 : 0);
+console.log(`${files.length} files, ${n} links and paths, ${bad} lead nowhere`); process.exit(bad ? 1 : 0);

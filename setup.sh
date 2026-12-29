@@ -44,6 +44,9 @@ else
   done
   if [ -n "$py" ]; then line ok "Python ($py)" ""; else line MISSING "Python 3.12 or 3.13, or uv" "https://docs.astral.sh/uv"; missing=1; fi
 fi
+if [ -n "$mac" ]; then
+  if xcode-select -p >/dev/null 2>&1; then line ok "Xcode command line tools" ""; else line optional "Xcode command line tools" "xcode-select --install   for the 3D miniature look and to check words in pictures"; fi
+fi
 if have git; then line ok "git" ""; else line MISSING "git" "https://git-scm.com"; missing=1; fi
 
 # --- parts this script can fetch -------------------------------------------------------------------

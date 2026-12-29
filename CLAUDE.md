@@ -6,7 +6,7 @@ Read [preferences.md](preferences.md) first (`preferences.local.md` instead, if 
 
 | The user wants | Do |
 | --- | --- |
-| An explainer about anything | the stages below |
+| An explainer about anything | `scripts/new-project.sh NAME` (`--flat` for diagrams), then the stages below |
 | A video about a software project | [docs/software-project.md](docs/software-project.md), then the stages below |
 | A script only | the `video-script` skill |
 | To edit filmed footage | the `video-edit` skill |
@@ -22,11 +22,11 @@ Read [preferences.md](preferences.md) first (`preferences.local.md` instead, if 
 | 1. Script | `video-script` skill | every claim in `P/script.md` has a source with a link or a file and line, and a fresh agent that tried to break the claims could not |
 | 2. Idea for the pictures | `animated-video` skill, step 1 | `P/concept.md` says what each line shows and why |
 | 3. Look | [looks/README.md](looks/README.md) | two looks tried as stills of the same hard moment, one chosen |
-| 4. Voice | [tools/voice/README.md](tools/voice/README.md) | every word is heard right. Build on guessed timing meanwhile |
+| 4. Voice | `tools/film/voice.py`, or [another way](tools/voice/README.md) | every word is heard right. Build on guessed timing meanwhile |
 | 5. Build | `animated-video` skill, steps 4 and 5 | stills match the script's table row by row, labels measured inside the free area |
 | 6. Draft | `P/film/draft.sh` | half size, with sound, looked at one frame a second and at every cut |
 | 7. Fresh viewer | `tools/film/mute.sh` | an agent without the script retold the film from the silent copy; what it missed is fixed |
-| 8. Final | `P/film/render.sh` | `tools/film/check.py` passes, first and last second looked at |
+| 8. Final | `P/film/render.sh`, `phone.sh` | `tools/film/check.py` passes, first and last second looked at |
 
 ## Rules
 
@@ -35,7 +35,7 @@ Read [preferences.md](preferences.md) first (`preferences.local.md` instead, if 
 - **Never invent** a fact, a number, a quote or a line of code. Made-up examples say EXAMPLE on screen.
 - **Pictures and sounds of others** only with a licence that allows it. Note title, maker, licence and page in `P/asset-manifest.json`.
 - **A real person's voice** only with that person's written yes. The narrator is AI speech: remind the user to label it.
-- **Heavy work one at a time:** never two 3D renders or two voice jobs at once. Under 12 GB free, stop and say so.
+- **Heavy work one at a time:** never two 3D renders or two voice jobs at once. The kit's own commands wait in line by themselves. Under 5 GB free, stop and say so.
 - **Stop only programs you started.** Nothing opens on the user's screen unless they asked.
 - **Never publish or send.** Hand over the file, a one-line caption and 3 to 5 hashtags.
 - The four cstack skills are someone else's work with our patch: after changing one, run `scripts/update-cstack.sh --make-patch`.

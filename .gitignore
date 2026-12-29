@@ -3,6 +3,7 @@ node_modules/
 .venv/
 .venv-hear/
 models/
+scripts/.lanes/
 __pycache__/
 *.pyc
 
@@ -18,6 +19,9 @@ renders/
 .work/
 .bundle/
 out/
+finished-videos/
+tools/film/template/public/
+tools/film/template/audio/*.json
 *.mp4
 *.mov
 *.webm
