@@ -147,7 +147,7 @@ def c_picture(f):
     say("flashes", not fl, spans(fl, 2) if fl else "none")
     a, b, c = d[:-1], d[1:], np.abs(f[2:] - f[:-2]).mean((1, 2)); r = np.minimum(a, b) / (c + 1)
     odd = [int(i) + 1 for i in np.flatnonzero((np.minimum(a, b) > 4) & (r > 1.6))]
-    tile = [i for i in range(n) if m[i] >= 6 and min(np.abs(f[i][k:] - f[i][:-k]).mean() for k in range(30, 121)) / (f[i].std() + 1e-3) < .33]
+    tile = [i for i in range(n) if m[i] >= 6 and min(np.abs(f[i][k:] - f[i][:-k]).mean() for k in range(30, 121)) / (np.abs(f[i] - f[i].mean()).mean() + 1e-3) < .4]
     say("scrambled frames", not odd and not tile, "; ".join(([f"do not belong between their neighbours: {spans(odd, 1)}"] if odd else []) + ([f"repeat themselves in tiles: {spans(tile, 1)}"] if tile else [])) or "none")
     loop = float(np.abs(f[-1] - f[0]).mean())
     say("loop", loop < 5, f"last frame against first {loop:.1f}, under 5 leads back")

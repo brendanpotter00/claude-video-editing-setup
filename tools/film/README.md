@@ -57,6 +57,8 @@ All times are seconds of the voice as recorded. `src/kit/` keeps words inside th
 
 **Flat or three.js?** Flat is for how a system works: [glowing-diagrams](../../looks/glowing-diagrams/README.md) and the like. `src/kit/flat.tsx` has `Line`, `Ring`, `Box`, `Grid`; anything else is plain SVG in world units, with y pointing up. Three.js is for things: see the `animated-video` skill.
 
+**Framing a flat film.** In `src/shots.ts`, `p` is a point of the world, `px`, `py` where it stands on screen, `w` how many world units the whole width shows. The free area is 710 of 1080 pixels wide, so take `w` at least 1.5 times as wide as your drawing, with the middle of the drawing on `px: 425`, and `py` about 930 to 1060. The title is up for the first 4 seconds: nothing above y 600 until then, in the second shot too. Let `w` shrink by 4 percent or more during a shot: a drawing that stands quite still counts as frozen, and looks it. Something should move in the first second.
+
 **A picture made elsewhere** (a still from `looks/`, a screenshot of code): put it in `film/public/looks/`, and show it in `src/Film.tsx` before `<Labels>`: `{fr >= T.l2 && fr < T.l3 && <Img src={staticFile('looks/shot-1.jpg')} />}`, both from `remotion`.
 
 ## Captions only

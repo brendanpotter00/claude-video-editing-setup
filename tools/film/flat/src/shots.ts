@@ -4,4 +4,4 @@ import {T} from './timing.ts';
 export const CAM = camera(T.end);
 CAM.shot('bounce', 0, [{at: 0, p: [0, 0], w: 3.7, px: 400, py: 1090}, {at: T.l2, p: [0, 0], w: 3.6, px: 400, py: 1090}]);
 CAM.shot('squash', T.l2, [{at: T.l2, p: [0, 0], w: 1.55, px: 440, py: 1060}, {at: T.l3, p: [0, 0], w: 1.45, px: 440, py: 1060}]);
-CAM.loop('follow', T.l3, [{at: T.l3, p: [0, 0], w: 2.7, px: 440, py: 1080}, {at: T.end - 42, p: [0, 0], w: 2.6, px: 440, py: 1080}]); // the last key, the first frame's picture, comes by itself
+CAM.loop('follow', T.l3, [{at: T.l3, p: [0, 0], w: 2.7, px: 440, py: 1080}, {at: T.end - 42, p: [0, 0], w: 2.55, px: 440, py: 1080}]); // the last key, the first frame's picture, comes by itself
