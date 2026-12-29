@@ -132,7 +132,8 @@ def c_file(v, a, fmt, n, draft):
 
 def c_picture(f):
     n = len(f); m = f.mean((1, 2)); d = np.abs(np.diff(f, axis=0)).mean((1, 2))
-    dark = [i for i in range(n) if m[i] < 6]
+    lit = np.delete(f, np.s_[140:163], axis=1)  # without the caption line; thin lines on black are a picture too
+    dark = [i for i in range(n) if m[i] < 6 and (lit[i] > 40).mean() < .0015]
     say("black frames", not dark, spans(dark, 1) if dark else f"none, darkest {m.min():.0f} of 255 at {at(m.argmin())}")
     hold, s = [], None
     for i, q in enumerate(list(d < .05) + [False]):
